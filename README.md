@@ -1,6 +1,8 @@
 # CodingImage · 秋水园
 
-用代码画一座江南园林，再把它沿着视线拆成八层。拖动模型，看看老树怎样遮住屋檐，曲桥怎样接上岸边，鸳鸯又怎样浮在倒影之上。
+具体感受是，细节和边缘部分的渲染没有直接生图处理得好，但是每个部件的可替代性更强。如果我们给定了一张图片，要求替换某个部件，其实需要逆转录程可edit的格式，这里也就要求代码不能是无约束的画图，应该是以语义为单位的生图。
+
+这里的任务是，用代码画一座江南园林，老树遮住屋檐，曲桥接上岸边，鸳鸯浮在倒影之上。
 
 **[在线展开八层画面 ↗](https://jing-2237.github.io/CodingImage/)**　 · 　[高清透视图](docs/assets/qiushui-exploded.png)　 · 　[下载 3D 模型 · GLB](https://github.com/Jing-2237/CodingImage/raw/refs/heads/main/docs/assets/qiushui-exploded.glb)
 
