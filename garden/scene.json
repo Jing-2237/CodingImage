@@ -1,0 +1,118 @@
+{
+  "title": "秋水园",
+  "size": [
+    2048,
+    1280
+  ],
+  "layers": [
+    {
+      "id": "valley",
+      "number": 1,
+      "name": "山湖与远岚",
+      "tags": [
+        "远山",
+        "天空",
+        "湖面"
+      ],
+      "sha256": "998151452364f8bab424bafc773d1b4de2b783008bbedf06d600cb9077f30595",
+      "depends_on": []
+    },
+    {
+      "id": "woodland",
+      "number": 2,
+      "name": "对岸秋林",
+      "tags": [
+        "树丛",
+        "远岸"
+      ],
+      "sha256": "9854053ff3cb5eeb6dd842ac0bd003e70fee16f9e87ed02e483c6222661f6291",
+      "depends_on": []
+    },
+    {
+      "id": "hall",
+      "number": 3,
+      "name": "临水双层水榭与曲桥",
+      "tags": [
+        "水榭",
+        "桥",
+        "亭子",
+        "建筑"
+      ],
+      "sha256": "dc3569872a42f070d392b5c61998d94cfc390e90a752b3f85af6a17847f5e494",
+      "depends_on": []
+    },
+    {
+      "id": "maples",
+      "number": 4,
+      "name": "桥头红枫与湖石",
+      "tags": [
+        "右岸",
+        "红枫",
+        "石头"
+      ],
+      "sha256": "6893f93d3748aa1f1f610f435d37f49cf6c15a4f0deabcc1148320a799123784",
+      "depends_on": []
+    },
+    {
+      "id": "oldtree",
+      "number": 5,
+      "name": "左岸老树与草坡",
+      "tags": [
+        "左岸",
+        "老树",
+        "黄叶"
+      ],
+      "sha256": "be28e1c5df4154dd1d2dc7c7f9d1fe3097414a41f67c819b09b6e39b3aac9e77",
+      "depends_on": []
+    },
+    {
+      "id": "water",
+      "number": 6,
+      "name": "池水、倒影与落叶",
+      "tags": [
+        "池面",
+        "水纹"
+      ],
+      "sha256": "42943ed8ba9f820cf3ec14e7eef9f90561cab0ecdbae303cc7a0f9e680c71135",
+      "depends_on": [
+        "valley",
+        "woodland",
+        "hall",
+        "maples",
+        "oldtree"
+      ]
+    },
+    {
+      "id": "vapor",
+      "number": 7,
+      "name": "水面晨雾",
+      "tags": [
+        "水汽",
+        "雾"
+      ],
+      "sha256": "994be9d019231b6dd025534da42d7a1f487e54d6314a53d9305914c65cc5f9ed",
+      "depends_on": []
+    },
+    {
+      "id": "duck",
+      "number": 8,
+      "name": "游水鸳鸯与尾波",
+      "tags": [
+        "鸳鸯",
+        "鸟"
+      ],
+      "sha256": "ccb31de5487cd57954d5ddc684c4e383bbd83ce95cbf2d5fb56293cc3526f631",
+      "depends_on": []
+    }
+  ],
+  "bottom_to_top": [
+    1,
+    6,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8
+  ]
+}
