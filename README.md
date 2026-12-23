@@ -4,7 +4,7 @@
 
 **[在线展开八层画面 ↗](https://jing-2237.github.io/CodingImage/)**　 · 　[高清透视图](docs/assets/qiushui-exploded.png)　 · 　[下载 3D 模型 · GLB](https://github.com/Jing-2237/CodingImage/raw/refs/heads/main/docs/assets/qiushui-exploded.glb)
 
-[绘图提示词](prompts/)　 · 　[八步检索词与参考图](plans/qiushui.md)　 · 　[模型逐层生图](studio/)　 · 　[原画 Python 源码](garden/)
+[绘图提示词](prompts/README.md)　 · 　[八步检索词与参考图](plans/qiushui.md)　 · 　[模型逐层生图](studio/README.md)　 · 　[原画 Python 源码](garden/README.md)
 
 [![秋水园全景展开为八层，旋转并重新合拢。点击进入交互页。](preview/qiushui-loop.webp)](https://jing-2237.github.io/CodingImage/)
 

@@ -119,6 +119,11 @@ class WorkflowTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             paint.check_plan(plan)
 
+    def test_prepare_keeps_custom_reference_set(self):
+        self.run_cli("--plan", self.plan, "--query", "mountain", "--refs", 2, "--prepare")
+        self.run_cli("--through", 1)
+        self.assertEqual(self.events, [("search", "mountain"), ("draw", "sky"), ("review", "sky")])
+
 
 if __name__ == "__main__":
     unittest.main()

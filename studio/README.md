@@ -35,6 +35,8 @@ python studio/paint.py --out runs/rain --scene "雨后的江南石巷，午后�
 python studio/paint.py --out runs/study --prepare
 ```
 
+阅读 `runs/study/01-valley/try-0001/draw.md`，按同目录 `images.json` 的顺序查看附图。移除 `--prepare` 再运行，模型会沿用这组参考图。
+
 [references.py](references.py) 用中英文维基百科词条找图，再从 Wikimedia Commons 取实景照片。选择词条名能控制主体，加上 `::` 可按文件名筛选角度或季节。检索 `Ginkgo biloba::during autumn` 可以把银杏限定在秋景。八层的实际搜索样例见[逐层提示词与参考图](../plans/qiushui.md)。
 
 如需换一组参考，给下一个待画图层指定词条。下例从已经完成五层的作品另开版本，为水面寻找倒影。旧版本保留在原目录。

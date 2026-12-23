@@ -135,20 +135,23 @@ def paint_one(args, plan, spec, number, folder, paths):
     previous = composite(plan, paths)
     prior = None
     feedback, queries = "", spec["queries"]
+    ref_count = args.refs or 3
     attempts = sorted(folder.glob("try-[0-9]*"))
     if attempts:
         prior = attempts[-1]
         if (prior / "next.json").exists():
             todo = read(prior / "next.json")
             feedback, queries = todo["note"], todo["queries"]
+            ref_count = args.refs or todo.get("refs", 3)
 
     if args.query:
         queries = args.query
         args.query = None
     for index in range(len(attempts) + 1, len(attempts) + 1 + args.attempts):
-        photos, sources = find_photos(folder, queries, args.refs)
+        photos, sources = find_photos(folder, queries, ref_count)
         trial = folder / f"try-{index:04d}"
         prepare_trial(trial, spec, previous, paths, prior)
+        save(trial / "next.json", {"note": feedback, "queries": queries, "refs": ref_count})
         brief = make_brief(plan, spec, number, sources, feedback)
         inputs = photos + ([trial / "previous.png"] if paths else [])
         draw_prompt = prompt("draw") + "\n\n" + brief
@@ -160,6 +163,8 @@ def paint_one(args, plan, spec, number, folder, paths):
 
         print("  绘制", trial.name, flush=True)
         output = ask(trial, "draw", draw_prompt, inputs, args.model)
+        if output["status"] == "blocked":
+            raise RuntimeError(output["note"])
         if output["status"] == "research":
             result = output
         else:
@@ -194,7 +199,7 @@ def paint_one(args, plan, spec, number, folder, paths):
         prior = trial
         feedback = result["note"]
         queries = result["queries"][:4] or queries
-        save(trial / "next.json", {"note": feedback, "queries": queries})
+        save(trial / "next.json", {"note": feedback, "queries": queries, "refs": ref_count})
         print("  修订", feedback, flush=True)
     raise RuntimeError(f"{spec['name']} 尚未通过。保留了本层试画，重新运行将继续本层。")
 
@@ -277,7 +282,7 @@ def options(argv):
     p.add_argument("--after", type=int, help="配合 --fork 复用已通过的前 N 层")
     p.add_argument("--through", type=int, help="画到第 N 步为止")
     p.add_argument("--prepare", action="store_true", help="为下一层搜图并写任务书，停在绘制前")
-    p.add_argument("--refs", type=int, default=3, choices=range(1, 7))
+    p.add_argument("--refs", type=int, choices=range(1, 7))
     p.add_argument("--query", action="append", help="为下一层指定检索词，可重复使用")
     p.add_argument("--attempts", type=int, default=3, choices=range(1, 11))
     p.add_argument("--model", help="覆盖 Codex CLI 的默认模型")

@@ -9,3 +9,5 @@
 根据参考控制轮廓、线性透视、投影、反光和空气透视。在木纹、树皮和石材上使用不同方向与尺度的纹理。在亮部保留材料色，暗部给出结构。检查边缘抗锯齿和透明像素。仅修改 draw.py 和 observations.md。
 
 运行 python render_layer.py，生成 object.png 与 offset.json。脚本报错时修正 draw.py 并重跑。完成后返回 status 为 drawn、queries 为空数组、note 简述三处从参考图落实到代码的具体细节。
+
+如果当前环境无法写入文件或启动 Python，返回 status 为 blocked，note 给出具体报错，queries 为空数组。
