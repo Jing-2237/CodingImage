@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101f20">
+  <meta name="description" content="旋转《秋水园》的八层透视模型，展开、合拢或逐层观察这幅用代码画出的江南园林。">
+  <meta property="og:title" content="秋水园 · 八层透视 | CodingImage">
+  <meta property="og:image" content="https://jing-2237.github.io/CodingImage/assets/garden.webp">
+  <title>秋水园 · 八层透视 | CodingImage</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="gallery.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="upRight" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="home" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8.3 8.3 0 1 1 2.4 7"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  </svg>
+  <header>
+    <a class="brand" href="https://github.com/Jing-2237/CodingImage" aria-label="CodingImage 仓库">
+      <img src="mark.svg" width="32" height="32" alt="">CodingImage
+    </a>
+    <nav aria-label="作品资源">
+      <a href="assets/qiushui-exploded.png" target="_blank" rel="noopener">高清透视图<svg><use href="#upRight"/></svg></a>
+      <a href="assets/qiushui-exploded.glb" download>下载模型<svg><use href="#download"/></svg></a>
+      <a class="repo" href="https://github.com/Jing-2237/CodingImage" aria-label="GitHub 仓库">GitHub<svg><use href="#upRight"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <div class="title-block">
+        <p class="eyebrow">代码绘画 <span></span> 八层透视</p>
+        <h1 id="title">秋水园<span class="seal">江南</span></h1>
+      </div>
+      <button id="cover" aria-label="查看秋水园完整画面">
+        <img src="assets/garden.webp" alt="秋水园全景，金黄的老树与红枫环抱水榭，一只鸳鸯游过水中的倒影。">
+        <span><svg><use href="#expand"/></svg></span>
+      </button>
+      <div class="controls">
+        <label for="spread">展开程度 <output for="spread" id="percent">100%</output></label>
+        <input id="spread" type="range" min="0" max="100" value="100">
+        <label for="yaw">左右转角 <output for="yaw" id="degrees">22°</output></label>
+        <input id="yaw" type="range" min="-180" max="180" value="22">
+      </div>
+      <div class="actions">
+        <button id="combine"><svg><use href="#stack"/></svg><span>合为一幅</span></button>
+        <button id="reset" aria-label="重置视角和层间距" title="重置"><svg><use href="#home"/></svg><span>重置</span></button>
+      </div>
+    </section>
+    <section class="display" aria-label="可旋转的三维分层模型">
+      <div class="stage">
+        <div class="model" aria-label="拖动旋转八层画面，轻点查看各层" role="img"></div>
+        <svg class="lines" aria-hidden="true"></svg>
+        <div class="list" aria-label="从顶层到底层，选择图层查看细节"></div>
+        <noscript><a href="assets/qiushui-exploded.png"><img width="400" style="max-width:100%" src="assets/qiushui-exploded.png" alt="秋水园八层透视图"></a></noscript>
+      </div>
+      <div class="hint"><span>拖动旋转 <i></i> 点选图层看细节</span><button id="quality" type="button">载入高清模型 · 14.8 MB</button></div>
+    </section>
+  </main>
+  <dialog aria-labelledby="detailTitle">
+    <div class="modal">
+      <header>
+        <h2 id="detailTitle"></h2>
+        <button id="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button>
+      </header>
+      <div class="photo"><img id="detail" alt=""></div>
+      <footer>
+        <button id="prev" aria-label="上一张"><svg><use href="#next"/></svg></button>
+        <span id="note" aria-live="polite"></span>
+        <button id="nextItem" aria-label="下一张"><svg><use href="#next"/></svg></button>
+      </footer>
+    </div>
+  </dialog>
+</body>
+</html>
